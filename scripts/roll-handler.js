@@ -24,13 +24,18 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 			const actionTypeId = payload[0];
 			const actionId = payload[1];
 
-			const renderable = ["attribute"];
+			const renderable = [
+				"weapon",
+				"active",
+				"passive",
+				"development",
+				"maneuver",
+				"word"
+			];
 
 			if (renderable.includes(actionTypeId) && this.isRenderItem()) {
-				return this.doRenderItem(this.actor, actionId);
+				return this.renderItem(this.actor, actionId);
 			}
-
-			const knownCharacters = ["fisher", "fish"];
 
 			// If single actor is selected
 			if (this.actor) {
@@ -60,7 +65,7 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 		 * @param {string} actionTypeId The action type id
 		 * @param {string} actionId     The actionId
 		 */
-		async #handleAction(event, actor, token, actionTypeId, actionId) {
+		async #handleAction(event, actor, _token, actionTypeId, actionId) {
 			switch (actionTypeId) {
 				case "attribute":
 					this.#handleRollAction(event, actor, actionId);
@@ -101,15 +106,15 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 		 * @param {object} actor    The actor
 		 * @param {string} attributeKey The attribute to trigger
 		 */
-		#handleRollAction(event, actor, attributeKey) {
+		#handleRollAction(_event, actor, attributeKey) {
 			game.rollHandler.startRollDialog(actor, attributeKey);
 		}
 
-		#handleItem(event, actor, itemId) {
+		#handleItem(_event, actor, itemId) {
 			actor.postItem(itemId);
 		}
 
-		#handleUtils(event, actor, actionId) {
+		#handleUtils(_event, actor, actionId) {
 			switch (actionId) {
 				case "scanThis":
 					actor.toggleScan();
@@ -130,13 +135,13 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 					this.#handleNarrativeRoll(actor);
 					break;
 				case "injuryRoll":
-					this.#handleInjuryRoll();
+					this.#handleInjuryRoll(actor);
 					break;
 				case "touchRoll":
-					this.#handleTouchRoll();
+					this.#handleTouchRoll(actor);
 					break;
 				case "meltdownRoll":
-					this.#handleMeltdownRoll();
+					this.#handleMeltdownRoll(actor);
 					break;
 				case "repairCost":
 					this.#handleRepairCost(actor);
@@ -149,7 +154,7 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 			}
 		}
 
-		#handleBasic(event, actor, actionId) {
+		#handleBasic(_event, actor, actionId) {
 			switch (actionId) {
 				case "reelCheck":
 					game.rollHandler.startRollDialog(
@@ -174,7 +179,7 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 			}
 		}
 
-		#handleBasicAttacks(event, actor, actionId) {
+		#handleBasicAttacks(_event, actor, actionId) {
 			switch (actionId) {
 				case "bash":
 				case "wrangle":
@@ -210,7 +215,7 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 			}
 		}
 
-		async #handleCollectiveAction(event, actionTypeId, actionId) {
+		async #handleCollectiveAction(_event, _actionTypeId, actionId) {
 			switch (actionId) {
 				case "weightTotal":
 					this.#handleWeightTotal();
@@ -237,16 +242,16 @@ Hooks.once("tokenActionHudCoreApiReady", async (coreModule) => {
 			game.hudActions?.rollNarrative(actor);
 		}
 
-		async #handleInjuryRoll() {
-			game.rollTables?.rollInjury();
+		async #handleInjuryRoll(actor) {
+			game.rollTables?.rollInjury(actor);
 		}
 
-		async #handleTouchRoll() {
-			game.rollTables?.rollTouch();
+		async #handleTouchRoll(actor) {
+			game.rollTables?.rollTouch(actor);
 		}
 
-		async #handleMeltdownRoll() {
-			game.rollTables?.rollMeltdown();
+		async #handleMeltdownRoll(actor) {
+			game.rollTables?.rollMeltdown(actor);
 		}
 
 		async #handleRepairCost(actor) {
