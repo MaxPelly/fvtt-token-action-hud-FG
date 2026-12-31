@@ -1,10 +1,10 @@
 # Token Action HUD - Fathomless Gears
 
 > [!WARNING]
-> **Alpha release.** `1.0.0-alpha` is the first Foundry v13/v14-compatible release of this module. It hasn't been tested against a live Foundry client yet (see below) - expect rough edges, and please report anything broken.
+> **Beta release.** The 2.0.0 releases are the first Foundry v13/v14-compatible releases of this module. They have been used in a live Foundry v13 world, but not yet in a live v14 one - please report anything broken.
 
 > [!IMPORTANT]
-> **This module's Foundry v13/v14 compatibility update - including this readme - was implemented by an AI coding agent (Claude Code), not a human contributor.** Every change was reviewed step-by-step against the real `token-action-hud-core` and `fathomlessgears` source as work progressed, but **no live Foundry client was available to actually run the module during development**, so nothing here has been smoke-tested in a real game yet. Please test carefully before relying on it, and report anything unexpected via [Issues](https://github.com/MaxPelly/fvtt-token-action-hud-FG/issues).
+> **This module's Foundry v13/v14 compatibility update - including this readme - was implemented by an AI coding agent (Claude Code), not a human contributor.** Changes were reviewed against the real `token-action-hud-core` and `fathomlessgears` source. Please test carefully before relying on it, and report anything unexpected via [Issues](https://github.com/MaxPelly/fvtt-token-action-hud-FG/issues).
 
 Token Action HUD - Fathomless Gears is the [Token Action HUD](https://foundryvtt.com/packages/token-action-hud-core) integration for the [Fathomless Gears](https://github.com/MaxPelly/fathomlessgears) Foundry VTT system: a repositionable HUD of actions for a selected token, built around Fathomless Gears' attributes, internals, maneuvers, deep words, and utility actions.
 
@@ -24,7 +24,7 @@ Token Action HUD - Fathomless Gears is the [Token Action HUD](https://foundryvtt
 | **Minimum**  | 13.351      | 2.0.0              | 2.1.0                  |
 | **Verified** | 14.368      | 2.0.0              | 2.1.2                  |
 
-Foundry v12 is no longer supported as of this module's `1.0.0-alpha` release. If you're still running Fathomless Gears on Foundry v12, stay on this module's 0.6.x line.
+Foundry v12 is no longer supported as of this module's 2.0.0 releases. If you're still running Fathomless Gears on Foundry v12, stay on this module's 0.6.x line.
 
 # Installation
 
@@ -41,6 +41,9 @@ This module is bundled with the Fathomless Gears system, so most users won't nee
 2. Click **Install Module**
 3. In the Manifest URL field, paste: `https://github.com/MaxPelly/fvtt-token-action-hud-FG/releases/latest/download/module.json`
 4. Click **Install** next to the pasted Manifest URL
+
+> [!TIP]
+> If Token Action HUD Core reports an incompatible version right after an update, your browser is probably running cached files. Open the developer tools (F12), tick **Disable cache** on the **Network** tab, and reload with the tools still open.
 
 ## Required Modules
 
